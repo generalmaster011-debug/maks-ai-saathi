@@ -116,7 +116,10 @@ def transcribe(audio_path):
     return ""
 
 
-def speak(text):
+TTS_ENGINE = os.getenv("TTS_ENGINE", "auto").lower()  # auto | offline | gtts
+
+
+def speak_gtts(text):
     """Gujarati text -> mp3 file (gTTS, needs internet). Returns None on failure."""
     try:
         import re, tempfile
@@ -128,8 +131,26 @@ def speak(text):
         gTTS(clean[:1500], lang="gu").save(path)
         return path
     except Exception as e:
-        print("TTS error:", e)
+        print("gTTS error:", e)
         return None
+
+
+def speak(text):
+    """Offline Tiny Voca Indic voice first (no internet); gTTS as backup."""
+    if TTS_ENGINE != "gtts":
+        try:
+            import offline_voice
+            if offline_voice.is_ready():
+                path = offline_voice.speak_gu(text)
+                if path:
+                    return path
+            else:
+                print("Offline voice setup nathi: Add_Offline_Voice.bat chalavo. gTTS vapray chhe.")
+        except Exception as e:
+            print("Offline voice error, gTTS vapray chhe:", e)
+        if TTS_ENGINE == "offline":
+            return None
+    return speak_gtts(text)
 
 
 def respond(message, history, speak_on):
@@ -165,7 +186,7 @@ def make_chatbot():
 
 
 with gr.Blocks(title="MAKS AI સાથી") as demo:
-    gr.Markdown("# MAKS AI સાથી\nગુજરાતીમાં લખીને કે બોલીને પૂછો: ભાવ, હિસાબ, ખેતી, ધંધાની સલાહ.")
+    gr.Markdown("# MAKS AI સાથી\nગુજરાતીમાં લખીને કે બોલીને પૂછો: ભાવ, હિસાબ, ખેતી, ધંધાની સલાહ.\n\n<small>ઑફલાઇન અવાજ: Tiny Voca Indic (RL10x, CC BY 4.0, AI4Bharat Rasa data)</small>")
     bot = make_chatbot()
     with gr.Row():
         box = gr.Textbox(placeholder="અહીં લખો અને Enter દબાવો...", show_label=False, scale=4)

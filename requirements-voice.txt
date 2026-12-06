@@ -1,0 +1,8 @@
+# Offline Gujarati voice (Tiny Voca Indic). torch CPU is installed by Add_Offline_Voice.bat
+numpy
+soundfile
+huggingface_hub
+espeakng-loader==0.2.4
+phonemizer==3.6.0
+epitran==1.36.0
+indic-numtowords==1.1.0

@@ -28,3 +28,13 @@ The key lives only in `.env`, which git ignores. Gemini prompts are sent to Goog
 - Mandi price lookups
 
 Built for ACE Builders Hackathon by Codebenders (Nov 2026).
+
+
+## Offline Gujarati voice (Tiny Voca Indic)
+Answers are spoken with **Tiny Voca Indic 30M** on the CPU, no internet and no GPU needed. gTTS stays as a backup.
+
+- Windows: double-click `Add_Offline_Voice.bat` once (installs PyTorch CPU, downloads the 120 MB model, plays a test).
+- `TTS_ENGINE` in `.env`: `auto` (default: offline, then gTTS), `offline`, or `gtts`.
+
+Credits: [RL10x/tiny-voca-indic-30m](https://huggingface.co/RL10x/tiny-voca-indic-30m), weights CC BY 4.0
+(voice data: AI4Bharat Rasa), code Apache-2.0 (based on n4ze3m/tiny-voca); phonemes by eSpeak NG.
