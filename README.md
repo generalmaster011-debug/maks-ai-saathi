@@ -6,7 +6,7 @@ A Gujarati-speaking AI assistant for farmers and small traders. Ask in Gujarati 
 
 ## How it works
 - **Gemini** (cloud, `gemini-3.5-flash-lite`) answers first.
-- **Ollama** (`qwen2.5:3b`, offline) takes over when there is no internet or Gemini fails. Answers then start with `(ઓફલાઇન મોડ)`.
+- **Ollama** (`compactintelligence/terminus-1`, Gujarati-strong, offline) takes over when there is no internet or Gemini fails. Answers then start with `(ઓફલાઇન મોડ)`.
 - Simple Gradio chat in the browser.
 - **Voice:** speak in Gujarati (Gemini transcribes), and hear the answer read aloud (gTTS, Gujarati).
 

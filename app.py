@@ -12,7 +12,7 @@ GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
 # Stronger model for speech-to-text (Gujarati accuracy); falls back to GEMINI_MODEL
 TRANSCRIBE_MODELS = [m for m in (os.getenv("TRANSCRIBE_MODEL", "gemini-3.6-flash"),
                                  "gemini-3.8-flash", GEMINI_MODEL) if m]
-OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "qwen2.5:3b")
+OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "compactintelligence/terminus-1")
 OLLAMA_URL = os.getenv("OLLAMA_URL", "http://localhost:11434")
 
 SYSTEM = (
@@ -63,7 +63,7 @@ def ask_ollama(message, history):
         msgs.append({"role": role, "content": text})
     msgs.append({"role": "user", "content": message})
     r = requests.post(f"{OLLAMA_URL}/api/chat",
-                      json={"model": OLLAMA_MODEL, "messages": msgs, "stream": False},
+                      json={"model": OLLAMA_MODEL, "messages": msgs, "stream": False, "think": False},
                       timeout=300)
     r.raise_for_status()
     return r.json()["message"]["content"]
